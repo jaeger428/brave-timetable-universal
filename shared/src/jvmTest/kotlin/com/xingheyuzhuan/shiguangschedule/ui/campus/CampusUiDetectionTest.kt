@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
 import com.xingheyuzhuan.shiguangschedule.ui.campus.diagnostic.CampusUiTestTags
 import com.xingheyuzhuan.shiguangschedule.ui.campus.diagnostic.UiSelfCheckDialog
+import com.xingheyuzhuan.shiguangschedule.ui.campus.freeroom.BuildSchoolConfig
 import com.xingheyuzhuan.shiguangschedule.ui.campus.services.ServiceShortcutsCard
 import com.xingheyuzhuan.shiguangschedule.ui.campus.services.defaultShortcuts
 import com.xingheyuzhuan.shiguangschedule.ui.schedule.components.SchedulePetOverlay
@@ -26,7 +27,13 @@ class CampusUiDetectionTest {
             }
         }
         onNodeWithTag(CampusUiTestTags.SHORTCUTS_CARD).assertIsDisplayed()
-        defaultShortcuts.forEach { shortcut ->
+        // 打包时 school.json 可能隐藏了本校用不到的默认宫格项，断言需跟随实际注入的配置。
+        val buildHiddenIds = BuildSchoolConfig.HIDDEN_SERVICES
+            .split(',')
+            .map { it.trim().lowercase() }
+            .filter { it.isNotEmpty() && it != "jwxt" }
+            .toSet()
+        defaultShortcuts.filter { it.id !in buildHiddenIds }.forEach { shortcut ->
             onNodeWithTag(CampusUiTestTags.shortcut(shortcut.id)).assertIsDisplayed()
         }
     }
