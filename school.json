@@ -1,10 +1,40 @@
 {
-  "id": "universal",
-  "appName": "brave课表通用版",
-  "schoolName": "江西中医药大学",
-  "jwxtUrl": "https://jiaowu.jxutcm.edu.cn/",
+  "id": "tlu",
+  "appName": "铜陵学院课表",
+  "schoolName": "铜陵学院",
+  "jwxtUrl": "https://auth.tlu.edu.cn/zhxy/",
   "freeRoomUrl": "",
-  "portalUrl": "http://portal.jxutcm.edu.cn",
-  "libraryUrl": "https://lib.jxutcm.edu.cn",
-  "engine": "auto"
+  "portalUrl": "",
+  "libraryUrl": "",
+  "engine": "auto",
+  "hiddenServiceIds": [
+    "card",
+    "ehall",
+    "free",
+    "lib",
+    "net",
+    "score"
+  ],
+  "services": [
+    {
+      "title": "一站式服务平台",
+      "icon": "leave",
+      "url": "https://yzs.tlu.edu.cn/ydxg/#/index"
+    },
+    {
+      "title": "第二课堂",
+      "icon": "activity",
+      "url": "https://auth.tlu.edu.cn/authserver/login?service=https%3A%2F%2Fdekt.tlu.edu.cn%2Flogin_tlu.jsp"
+    },
+    {
+      "title": "教务系统",
+      "icon": "jwxt",
+      "url": "https://jw.tlu.edu.cn/jsxsd/framework/xsrkxz.jsp"
+    },
+    {
+      "title": "校园网",
+      "icon": "net",
+      "url": "https://1.102.2.2"
+    }
+  ]
 }
